@@ -1,0 +1,135 @@
+﻿<Window x:Class="dental_clinic.Views.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Reports Module"
+        Height="920"
+        Width="1550"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F4F4">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- SIDEBAR -->
+            <ColumnDefinition Width="250" />
+            <!-- MAIN CONTENT -->
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="White">
+            <Border.Resources>
+                <Style x:Key="SidebarButtonStyle" TargetType="Button">
+                    <Setter Property="Height" Value="50" />
+                    <Setter Property="FontFamily" Value="Inter" />
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="Black" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                    <Setter Property="Padding" Value="15,0,0,0" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12">
+                                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" Margin="{TemplateBinding Padding}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#F0F8FF" />
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#80D8FF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Border.Resources>
+
+            <StackPanel Margin="15">
+                <TextBlock Text="SMILE BUDDY" FontSize="32" FontWeight="Bold" Foreground="#80D8FF" FontFamily="Inter" Margin="0,0,0,40" />
+
+                <Button Content="Dashboard" Style="{StaticResource SidebarButtonStyle}" Margin="0,0,0,10" Click="Dashboard_Click" />
+
+                <Button Content="Patients" Style="{StaticResource SidebarButtonStyle}" Margin="0,0,0,10" />
+
+                <Button Content="Appointments" Style="{StaticResource SidebarButtonStyle}" Margin="0,0,0,10" />
+
+                <Button Content="Reports" Style="{StaticResource SidebarButtonStyle}" Margin="0,0,0,10" Background="#80D8FF" />
+
+                <Button Content="Users" Style="{StaticResource SidebarButtonStyle}" Margin="0,0,0,10" Click="Users_Click" />
+
+                <Button Content="Logout" Style="{StaticResource SidebarButtonStyle}" Margin="0,10,0,0" Click="BtnLogout_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40">
+                <!-- CONTAINER -->
+                <Border Background="White" Padding="30" CornerRadius="10">
+                    <StackPanel>
+                        <!-- TOP BAR -->
+                        <DockPanel Margin="0,0,0,30">
+                            <TextBlock Text="Reports" FontSize="28" FontWeight="Bold" Foreground="#333" DockPanel.Dock="Left" />
+                        </DockPanel>
+
+                        <!-- ================= APPOINTMENTS ================= -->
+                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30">
+                            <StackPanel>
+                                <TextBlock Text="Appointment Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
+                                <DataGrid x:Name="dgAppointments" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Appointment ID" Binding="{Binding AppointmentId}" Width="*" />
+                                        <DataGridTextColumn Header="Patient Name" Binding="{Binding PatientName}" Width="*" />
+                                        <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*" />
+                                        <DataGridTextColumn Header="Dentist" Binding="{Binding Dentist}" Width="*" />
+                                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="*" />
+                                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Content="Export Appointment Report" Margin="0,15,0,0" Width="220" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportAppointments_Click" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ================= PATIENTS ================= -->
+                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30">
+                            <StackPanel>
+                                <TextBlock Text="Patient Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
+                                <DataGrid x:Name="dgPatients" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientId}" Width="*" />
+                                        <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}" Width="*" />
+                                        <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="*" />
+                                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="*" />
+                                        <DataGridTextColumn Header="Contact Number" Binding="{Binding ContactNumber}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Content="Export Patient Report" Margin="0,15,0,0" Width="200" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportPatients_Click" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ================= PAYMENTS ================= -->
+                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Payment Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
+                                <DataGrid x:Name="dgPayments" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Payment ID" Binding="{Binding PaymentId}" Width="*" />
+                                        <DataGridTextColumn Header="Patient Name" Binding="{Binding PatientName}" Width="*" />
+                                        <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*" />
+                                        <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" Width="*" />
+                                        <DataGridTextColumn Header="Payment Date" Binding="{Binding PaymentDate}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Content="Export Payment Report" Margin="0,15,0,0" Width="200" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportPayments_Click" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+
+</Window>

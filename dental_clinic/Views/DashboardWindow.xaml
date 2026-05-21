@@ -1,0 +1,198 @@
+﻿<Window x:Class="dental_clinic.Views.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:dental_clinic.Views"
+        Title="Dashboard"
+        Height="920"
+        Width="1550"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F4F4">
+
+    <Window.Resources>
+        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="50" />
+            <Setter Property="FontFamily" Value="Inter" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="15,0,0,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F0F8FF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#80D8FF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- SIDEBAR -->
+            <ColumnDefinition Width="250"/>
+            <!-- MAIN CONTENT -->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="White">
+            <StackPanel Margin="15">
+
+                <!-- LOGO -->
+                <TextBlock Text="SMILE BUDDY"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#80D8FF"
+                           FontFamily="Inter"
+                           Margin="0,0,0,40"/>
+
+                <!-- MENU LINKS (Styled flat like the web navbar) -->
+                <Button Content="Dashboard"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,0,0,10"
+                        Background="#80D8FF"/>
+
+                <Button Content="Patients"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,0,0,10"/>
+
+                <Button Content="Appointments"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,0,0,10"/>
+
+                <Button Content="Reports"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,0,0,10"
+                        Click="Reports_Click"/>
+
+                <Button Content="Users"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,0,0,10"
+                        Click="Users_Click"/>
+
+                <Button Content="Logout"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Margin="0,10,0,0"
+                        Click="BtnLogout_Click"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <!-- WELCOME -->
+                <TextBlock x:Name="txtWelcome"
+                           Text="Welcome, email@example.com"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"
+                           FontFamily="Inter"/>
+
+                <!-- CARDS -->
+                <UniformGrid Columns="2" Rows="2" Margin="0,0,0,20">
+
+                    <!-- CARD 1 -->
+                    <Border Background="White" CornerRadius="10" Margin="10" Padding="30">
+                        <StackPanel>
+                            <TextBlock Text="Total Appointments Today" FontSize="22" FontFamily="Inter" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                            <TextBlock Text="4" FontSize="60" FontWeight="Bold" Foreground="#80D8FF" HorizontalAlignment="Center" FontFamily="Inter"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CARD 2 -->
+                    <Border Background="White" CornerRadius="10" Margin="10" Padding="30">
+                        <StackPanel>
+                            <TextBlock Text="Total Active Patients" FontSize="22" FontFamily="Inter" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                            <TextBlock Text="13" FontSize="60" FontWeight="Bold" FontFamily="Inter" Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CARD 3 -->
+                    <Border Background="White" CornerRadius="10" Margin="10" Padding="30">
+                        <StackPanel>
+                            <TextBlock Text="Earnings Today" FontSize="22" FontFamily="Inter" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Php 56,000" FontSize="45" FontFamily="Inter" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CARD 4 -->
+                    <Border Background="White" CornerRadius="10" Margin="10" Padding="30">
+                        <StackPanel>
+                            <TextBlock Text="Pending Lab Cases" FontSize="22" FontFamily="Inter" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                            <TextBlock Text="7" FontSize="60" FontWeight="Bold" FontFamily="Inter" Foreground="#FFC107" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- TABLE -->
+                <Border Background="White" CornerRadius="10" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Patient Scheduled Today" FontFamily="Inter" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="dgPatients" 
+                                  AutoGenerateColumns="False" 
+                                  Height="300" 
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  Background="White"
+                                  BorderThickness="0" SelectionChanged="dgPatients_SelectionChanged">
+
+                            <!-- Custom styling to replicate table borders and padding -->
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    <Setter Property="Padding" Value="15"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="FontFamily" Value="Inter"/>
+                                    <Setter Property="Background" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+
+                            <DataGrid.CellStyle>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="DataGridCell">
+                                                <Grid Background="{TemplateBinding Background}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15"/>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                </Style>
+                            </DataGrid.CellStyle>
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Patient" Binding="{Binding Patient}" Width="*"/>
+                                <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*"/>
+                                <DataGridTextColumn Header="Dentist" Binding="{Binding Dentist}" Width="*"/>
+                            </DataGrid.Columns>
+
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
