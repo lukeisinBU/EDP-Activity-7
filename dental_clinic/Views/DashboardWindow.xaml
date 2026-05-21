@@ -151,36 +151,74 @@
                                   HeadersVisibility="Column"
                                   GridLinesVisibility="Horizontal"
                                   Background="White"
-                                  BorderThickness="0" SelectionChanged="dgPatients_SelectionChanged">
+                                  RowBackground="White"
+                                  AlternatingRowBackground="#FAFCFF"
+                                  BorderThickness="0"
+                                  HorizontalGridLinesBrush="#EEEEEE"
+                                  FontFamily="Inter"
+                                  FontSize="14"
+                                  SelectionMode="Single"
+                                  SelectionUnit="FullRow"
+                                  VerticalScrollBarVisibility="Auto"
+                                  SelectionChanged="dgPatients_SelectionChanged">
 
-                            <!-- Custom styling to replicate table borders and padding -->
+                            <!-- COLUMN HEADER STYLE -->
                             <DataGrid.ColumnHeaderStyle>
                                 <Style TargetType="DataGridColumnHeader">
                                     <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                     <Setter Property="Padding" Value="15"/>
                                     <Setter Property="FontWeight" Value="Bold"/>
                                     <Setter Property="FontFamily" Value="Inter"/>
-                                    <Setter Property="Background" Value="White"/>
-                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
-                                    <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="Foreground" Value="#555555"/>
+                                    <Setter Property="Background" Value="#F5F8FC"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    <Setter Property="BorderBrush" Value="#80D8FF"/>
+                                    <Setter Property="SeparatorBrush" Value="#E8E8E8"/>
                                 </Style>
                             </DataGrid.ColumnHeaderStyle>
 
+                            <!-- CELL STYLE -->
                             <DataGrid.CellStyle>
                                 <Style TargetType="DataGridCell">
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="DataGridCell">
                                                 <Grid Background="{TemplateBinding Background}">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15"/>
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                                      VerticalAlignment="Center"
+                                                                      Margin="12,10"/>
                                                 </Grid>
                                             </ControlTemplate>
                                         </Setter.Value>
                                     </Setter>
-                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
-                                    <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Foreground" Value="#333333"/>
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#E3F2FD"/>
+                                            <Setter Property="Foreground" Value="#333333"/>
+                                        </Trigger>
+                                    </Style.Triggers>
                                 </Style>
                             </DataGrid.CellStyle>
+
+                            <!-- ROW STYLE -->
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#E8F4FD"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#E3F2FD"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
 
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Patient" Binding="{Binding Patient}" Width="*"/>
