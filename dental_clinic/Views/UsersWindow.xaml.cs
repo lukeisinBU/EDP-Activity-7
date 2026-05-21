@@ -62,6 +62,13 @@ namespace dental_clinic.Views
             LoadUsers(txtSearch.Text.Trim());
         }
 
+        // ================= SEARCH ON-TYPE =================
+        private void txtSearch_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            // Live filter as the user types
+            LoadUsers(txtSearch.Text.Trim());
+        }
+
         // ================= DASHBOARD =================
         private void Dashboard_Click(object sender, RoutedEventArgs e)
         {

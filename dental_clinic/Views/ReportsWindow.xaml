@@ -70,60 +70,234 @@
                 <!-- CONTAINER -->
                 <Border Background="White" Padding="30" CornerRadius="10">
                     <StackPanel>
+                        <!-- REUSABLE DATA GRID STYLE -->
+                        <StackPanel.Resources>
+                            <!-- COLUMN HEADER STYLE -->
+                            <Style x:Key="ReportsGridHeaderStyle" TargetType="DataGridColumnHeader">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="Padding" Value="12"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontFamily" Value="Inter"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="Foreground" Value="#555555"/>
+                                <Setter Property="Background" Value="#F5F8FC"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                <Setter Property="BorderBrush" Value="#80D8FF"/>
+                                <Setter Property="SeparatorBrush" Value="#E8E8E8"/>
+                            </Style>
+
+                            <!-- CELL STYLE -->
+                            <Style x:Key="ReportsGridCellStyle" TargetType="DataGridCell">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Grid Background="{TemplateBinding Background}">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"
+                                                                  Margin="10,8"/>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Foreground" Value="#333333"/>
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E3F2FD"/>
+                                        <Setter Property="Foreground" Value="#333333"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+
+                            <!-- ROW STYLE -->
+                            <Style x:Key="ReportsGridRowStyle" TargetType="DataGridRow">
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#E8F4FD"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E3F2FD"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+
+                            <!-- EXPORT BUTTON STYLE -->
+                            <Style x:Key="PremiumExportButtonStyle" TargetType="Button">
+                                <Setter Property="FontFamily" Value="Inter"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Height" Value="42"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="btnBorder"
+                                                    Background="#29B6F6"
+                                                    CornerRadius="8"
+                                                    Padding="15,0">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="btnBorder" Property="Background" Value="#0288D1"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="btnBorder" Property="Background" Value="#01579B"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </StackPanel.Resources>
+
                         <!-- TOP BAR -->
                         <DockPanel Margin="0,0,0,30">
-                            <TextBlock Text="Reports" FontSize="28" FontWeight="Bold" Foreground="#333" DockPanel.Dock="Left" />
+                            <TextBlock Text="Reports Dashboard" FontSize="30" FontWeight="Bold" FontFamily="Inter" Foreground="#333" DockPanel.Dock="Left" />
                         </DockPanel>
 
                         <!-- ================= APPOINTMENTS ================= -->
-                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30">
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30" Background="White">
                             <StackPanel>
-                                <TextBlock Text="Appointment Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
-                                <DataGrid x:Name="dgAppointments" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                <TextBlock Text="📅  Appointment Report" FontSize="20" FontWeight="Bold" FontFamily="Inter" Margin="0,0,0,15" Foreground="#333333" />
+                                <DataGrid x:Name="dgAppointments" 
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          Height="220"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          Background="White"
+                                          RowBackground="White"
+                                          AlternatingRowBackground="#FAFCFF"
+                                          BorderThickness="0"
+                                          HorizontalGridLinesBrush="#EEEEEE"
+                                          FontFamily="Inter"
+                                          FontSize="13"
+                                          ColumnHeaderStyle="{StaticResource ReportsGridHeaderStyle}"
+                                          CellStyle="{StaticResource ReportsGridCellStyle}"
+                                          RowStyle="{StaticResource ReportsGridRowStyle}">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Appointment ID" Binding="{Binding AppointmentId}" Width="*" />
+                                        <DataGridTextColumn Header="Appointment ID" Binding="{Binding AppointmentId}" Width="140" />
                                         <DataGridTextColumn Header="Patient Name" Binding="{Binding PatientName}" Width="*" />
                                         <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*" />
                                         <DataGridTextColumn Header="Dentist" Binding="{Binding Dentist}" Width="*" />
-                                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="*" />
-                                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="160" />
+
+                                        <!-- COLOR BADGED STATUS -->
+                                        <DataGridTemplateColumn Header="Status" Width="140">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border x:Name="statusBorder"
+                                                            CornerRadius="10"
+                                                            Padding="8,3"
+                                                            HorizontalAlignment="Center">
+                                                        <TextBlock x:Name="statusText"
+                                                                   Text="{Binding Status}"
+                                                                   FontWeight="SemiBold"
+                                                                   FontSize="12"
+                                                                   HorizontalAlignment="Center"/>
+                                                    </Border>
+                                                    <DataTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                            <Setter TargetName="statusBorder" Property="Background" Value="#E8F5E9"/>
+                                                            <Setter TargetName="statusText" Property="Foreground" Value="#2E7D32"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                            <Setter TargetName="statusBorder" Property="Background" Value="#FFF3E0"/>
+                                                            <Setter TargetName="statusText" Property="Foreground" Value="#E65100"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                            <Setter TargetName="statusBorder" Property="Background" Value="#FFEBEE"/>
+                                                            <Setter TargetName="statusText" Property="Foreground" Value="#C62828"/>
+                                                        </DataTrigger>
+                                                    </DataTemplate.Triggers>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
                                     </DataGrid.Columns>
                                 </DataGrid>
-                                <Button Content="Export Appointment Report" Margin="0,15,0,0" Width="220" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportAppointments_Click" />
+                                <Button Content="📥  Export Appointment Report" 
+                                        Margin="0,15,0,0" 
+                                        Width="260" 
+                                        Style="{StaticResource PremiumExportButtonStyle}"
+                                        Click="ExportAppointments_Click" />
                             </StackPanel>
                         </Border>
 
                         <!-- ================= PATIENTS ================= -->
-                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30">
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,0,0,30" Background="White">
                             <StackPanel>
-                                <TextBlock Text="Patient Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
-                                <DataGrid x:Name="dgPatients" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                <TextBlock Text="👥  Patient Report" FontSize="20" FontWeight="Bold" FontFamily="Inter" Margin="0,0,0,15" Foreground="#333333" />
+                                <DataGrid x:Name="dgPatients" 
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          Height="220"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          Background="White"
+                                          RowBackground="White"
+                                          AlternatingRowBackground="#FAFCFF"
+                                          BorderThickness="0"
+                                          HorizontalGridLinesBrush="#EEEEEE"
+                                          FontFamily="Inter"
+                                          FontSize="13"
+                                          ColumnHeaderStyle="{StaticResource ReportsGridHeaderStyle}"
+                                          CellStyle="{StaticResource ReportsGridCellStyle}"
+                                          RowStyle="{StaticResource ReportsGridRowStyle}">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientId}" Width="*" />
+                                        <DataGridTextColumn Header="Patient ID" Binding="{Binding PatientId}" Width="120" />
                                         <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}" Width="*" />
-                                        <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="*" />
-                                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="*" />
-                                        <DataGridTextColumn Header="Contact Number" Binding="{Binding ContactNumber}" Width="*" />
+                                        <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="100" />
+                                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="120" />
+                                        <DataGridTextColumn Header="Contact Number" Binding="{Binding ContactNumber}" Width="180" />
                                     </DataGrid.Columns>
                                 </DataGrid>
-                                <Button Content="Export Patient Report" Margin="0,15,0,0" Width="200" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportPatients_Click" />
+                                <Button Content="📥  Export Patient Report" 
+                                        Margin="0,15,0,0" 
+                                        Width="240" 
+                                        Style="{StaticResource PremiumExportButtonStyle}"
+                                        Click="ExportPatients_Click" />
                             </StackPanel>
                         </Border>
 
                         <!-- ================= PAYMENTS ================= -->
-                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="20">
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="10" Padding="20" Background="White">
                             <StackPanel>
-                                <TextBlock Text="Payment Report" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" />
-                                <DataGrid x:Name="dgPayments" AutoGenerateColumns="False" IsReadOnly="True" Height="200">
+                                <TextBlock Text="💳  Payment Report" FontSize="20" FontWeight="Bold" FontFamily="Inter" Margin="0,0,0,15" Foreground="#333333" />
+                                <DataGrid x:Name="dgPayments" 
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          Height="220"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          Background="White"
+                                          RowBackground="White"
+                                          AlternatingRowBackground="#FAFCFF"
+                                          BorderThickness="0"
+                                          HorizontalGridLinesBrush="#EEEEEE"
+                                          FontFamily="Inter"
+                                          FontSize="13"
+                                          ColumnHeaderStyle="{StaticResource ReportsGridHeaderStyle}"
+                                          CellStyle="{StaticResource ReportsGridCellStyle}"
+                                          RowStyle="{StaticResource ReportsGridRowStyle}">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Payment ID" Binding="{Binding PaymentId}" Width="*" />
+                                        <DataGridTextColumn Header="Payment ID" Binding="{Binding PaymentId}" Width="120" />
                                         <DataGridTextColumn Header="Patient Name" Binding="{Binding PatientName}" Width="*" />
                                         <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*" />
-                                        <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" Width="*" />
-                                        <DataGridTextColumn Header="Payment Date" Binding="{Binding PaymentDate}" Width="*" />
+                                        <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" Width="150" />
+                                        <DataGridTextColumn Header="Payment Date" Binding="{Binding PaymentDate}" Width="180" />
                                     </DataGrid.Columns>
                                 </DataGrid>
-                                <Button Content="Export Payment Report" Margin="0,15,0,0" Width="200" Height="40" Background="#80D8FF" BorderThickness="0" FontWeight="Bold" Click="ExportPayments_Click" />
+                                <Button Content="📥  Export Payment Report" 
+                                        Margin="0,15,0,0" 
+                                        Width="240" 
+                                        Style="{StaticResource PremiumExportButtonStyle}"
+                                        Click="ExportPayments_Click" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
